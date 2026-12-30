@@ -57,7 +57,7 @@ export function ProductModal({
     setActiveImageIndex(0);
     setSizeGuideOpen(false);
     setReviewError(null);
-    void loadProductReviews(product.id);
+    loadProductReviews(product.id).catch(() => {});
   }, [product, loadProductReviews]);
 
   useEffect(() => {

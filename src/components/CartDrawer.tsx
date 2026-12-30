@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { CheckCircle2, Lock, MessageCircle, Minus, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
+import { CheckCircle2, Lock, MessageCircle, Minus, Plus, ShieldCheck, Trash2, UserPlus, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useKovaClerk } from '../contexts/ClerkContext';
 import { useStore } from '../contexts/StoreContext';
 import { formatPkr, getEffectivePrice } from '../data/catalog';
 import { Order, PaymentMethod } from '../types/store';
@@ -25,6 +26,8 @@ export function CartDrawer({
   onTrackOrder,
 }: CartDrawerProps) {
   const { user, account } = useAuth();
+  const clerk = useKovaClerk();
+  const isClerkVerified = !clerk.enabled || (clerk.loaded && clerk.isSignedIn);
   const {
     config,
     cms,
@@ -57,20 +60,54 @@ export function CartDrawer({
   const [placing, setPlacing] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+  const [pendingCheckout, setPendingCheckout] = useState(false);
+
+  // Never keep checkout or order-confirmed state visible if buyer signs out of Clerk
+  useEffect(() => {
+    if (!isClerkVerified) {
+      setConfirmedOrder(null);
+      if (step === 'confirmed' || step === 'checkout') {
+        setStep('bag');
+      }
+    }
+  }, [isClerkVerified, step]);
+
+  // Automatically continue into checkout once buyer completes Clerk sign-up/sign-in
+  useEffect(() => {
+    if (!isOpen || !pendingCheckout || !isClerkVerified) return;
+    setPendingCheckout(false);
+    setStep('checkout');
+  }, [isOpen, pendingCheckout, isClerkVerified]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setPendingCheckout(false);
+      return;
+    }
+    setCheckoutError(null);
+    if (initialStep === 'checkout' && !isClerkVerified) {
+      setPendingCheckout(true);
+      setStep('bag');
+      clerk.openAuthModal('sign-up');
+    } else {
+      setStep(initialStep);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, initialStep]);
 
   useEffect(() => {
     if (!isOpen) return;
-    setStep(initialStep);
-    setCheckoutError(null);
     setShippingForm((prev) => ({
-      customerName: prev.customerName || account?.displayName || user?.displayName || '',
-      customerEmail: prev.customerEmail || account?.email || user?.email || '',
+      customerName:
+        prev.customerName || clerk.fullName || account?.displayName || user?.displayName || '',
+      customerEmail:
+        prev.customerEmail || clerk.email || account?.email || user?.email || '',
       customerPhone: prev.customerPhone || account?.phone || '',
       address: prev.address || account?.address || '',
       city: prev.city || account?.city || '',
       postalCode: prev.postalCode || account?.postalCode || '',
     }));
-  }, [isOpen, initialStep, account, user]);
+  }, [isOpen, account, user, clerk.fullName, clerk.email]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -145,9 +182,26 @@ export function CartDrawer({
     }
   };
 
+  const handleOpenCheckout = () => {
+    if (!isClerkVerified) {
+      setPendingCheckout(true);
+      setCheckoutError(null);
+      clerk.openAuthModal('sign-up');
+      return;
+    }
+    setStep('checkout');
+  };
+
   const handleCheckoutSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setCheckoutError(null);
+
+    if (!isClerkVerified) {
+      setPendingCheckout(true);
+      setStep('bag');
+      clerk.openAuthModal('sign-up');
+      return;
+    }
 
     if (paymentMethod === 'Card') {
       const digits = cardDetails.cardNumber.replace(/\D/g, '');
@@ -199,11 +253,11 @@ export function CartDrawer({
         <div className="px-4 sm:px-5 py-4 border-b border-[#E5E4E0] flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h2 className="font-display text-lg font-semibold text-[#141413] truncate">
-              {step === 'bag'
-                ? 'Shopping Bag'
-                : step === 'checkout'
+              {step === 'confirmed' && isClerkVerified && confirmedOrder
+                ? 'Order Confirmed'
+                : step === 'checkout' && isClerkVerified
                   ? 'Secure Checkout'
-                  : 'Order Confirmed'}
+                  : 'Shopping Bag'}
             </h2>
             <p className="text-xs text-[#63625E] tabular-nums">
               Free shipping over {formatPkr(config.freeShippingThreshold)}
@@ -224,7 +278,7 @@ export function CartDrawer({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
-          {step === 'confirmed' && confirmedOrder ? (
+          {step === 'confirmed' && confirmedOrder && isClerkVerified ? (
             <div className="space-y-5 py-4">
               <div className="p-4 rounded-lg bg-[#F3F2EF] border border-[#E5E4E0] space-y-2">
                 <div className="flex items-center gap-2 text-[#1B4332]">
@@ -404,6 +458,50 @@ export function CartDrawer({
                 <p className="text-xs text-[#9E2A2B]">{promoNotice}</p>
               )}
             </>
+          ) : !isClerkVerified && step === 'checkout' ? (
+            <div className="py-12 px-2 text-center space-y-4">
+              <div className="w-12 h-12 rounded-full bg-[#EDF5F0] text-[#1B4332] flex items-center justify-center mx-auto">
+                <UserPlus className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="font-display text-lg font-semibold text-[#141413]">
+                  Sign Up Required to Checkout
+                </h3>
+                <p className="text-xs text-[#63625E] leading-relaxed max-w-xs mx-auto">
+                  Please create a KOVA Atelier account or sign in before viewing checkout or placing
+                  your order. Your bag items are safely saved.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 max-w-xs mx-auto pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPendingCheckout(true);
+                    clerk.openAuthModal('sign-up');
+                  }}
+                  className="w-full min-h-[44px] rounded-md bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold cursor-pointer"
+                >
+                  Create Account (Sign Up)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPendingCheckout(true);
+                    clerk.openAuthModal('sign-in');
+                  }}
+                  className="w-full min-h-[42px] rounded-md border border-[#141413] text-[#141413] hover:bg-[#F3F2EF] text-xs font-semibold cursor-pointer"
+                >
+                  Already have an account? Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep('bag')}
+                  className="w-full min-h-[38px] text-xs text-[#63625E] hover:text-[#141413] underline cursor-pointer"
+                >
+                  Back to Shopping Bag
+                </button>
+              </div>
+            </div>
           ) : (
             <form id="kova-checkout-form" onSubmit={handleCheckoutSubmit} className="space-y-4">
               <div className="space-y-2.5">
@@ -629,14 +727,20 @@ export function CartDrawer({
               </div>
             </div>
 
-            {step === 'bag' ? (
+            {step === 'bag' || !isClerkVerified ? (
               <div className="space-y-2">
+                {!isClerkVerified && (
+                  <p className="text-[11px] text-[#63625E] flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-[#1B4332] shrink-0" aria-hidden="true" />
+                    <span>Sign up with Clerk to unlock checkout and place your order.</span>
+                  </p>
+                )}
                 <button
                   type="button"
-                  onClick={() => setStep('checkout')}
+                  onClick={handleOpenCheckout}
                   className="w-full min-h-[46px] rounded-md bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold cursor-pointer"
                 >
-                  Proceed to Checkout
+                  {isClerkVerified ? 'Proceed to Checkout' : 'Sign Up to Checkout'}
                 </button>
                 <a
                   href={buildWhatsappUrl(

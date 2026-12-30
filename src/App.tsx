@@ -111,6 +111,7 @@ const FEATURED_DEPARTMENTS: {
 
 function StoreShell() {
   const { authMessage, clearAuthMessage } = useAuth();
+  const clerk = useKovaClerk();
   const {
     config,
     cms,
@@ -129,6 +130,7 @@ function StoreShell() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartInitialStep, setCartInitialStep] = useState<'bag' | 'checkout'>('bag');
+  const [pendingCheckoutAfterClerk, setPendingCheckoutAfterClerk] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [trackingOpen, setTrackingOpen] = useState(false);
@@ -142,11 +144,31 @@ function StoreShell() {
   const handleBuyNow = useCallback(
     (product: Product, size: string, color: string) => {
       addToCart(product, size, color, 1);
+      if (clerk.enabled && (!clerk.loaded || !clerk.isSignedIn)) {
+        setPendingCheckoutAfterClerk(true);
+        setSelectedProduct(null);
+        setCompareOpen(false);
+        setCartOpen(false);
+        setCartInitialStep('bag');
+        clerk.openAuthModal('sign-up');
+        showToast('Please sign up to continue to checkout.');
+        return;
+      }
       setCartInitialStep('checkout');
       setCartOpen(true);
     },
-    [addToCart]
+    [addToCart, clerk, showToast]
   );
+
+  // Resume straight into checkout as soon as buyer finishes Clerk sign-up/sign-in
+  useEffect(() => {
+    if (!pendingCheckoutAfterClerk) return;
+    if (clerk.enabled && clerk.loaded && clerk.isSignedIn) {
+      setPendingCheckoutAfterClerk(false);
+      setCartInitialStep('checkout');
+      setCartOpen(true);
+    }
+  }, [pendingCheckoutAfterClerk, clerk.enabled, clerk.loaded, clerk.isSignedIn]);
 
   // Interactive Catalog Filters
   const [deptFilter, setDeptFilter] = useState<'All' | Department>('All');

@@ -987,17 +987,31 @@ function ClerkAuthForm({ mode, onSwitchMode, onAuthenticated }: ClerkAuthFormPro
               <label htmlFor="clerk-complete-pass" className="text-xs font-medium text-[#141413]">
                 Create password
               </label>
-              <input
-                id="clerk-complete-pass"
-                type="password"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 8 characters"
-                className="w-full h-10 px-3 rounded-md border border-[#E5E4E0] text-sm focus:outline-none focus:border-[#1B4332]"
-              />
+              <div className="relative">
+                <input
+                  id="clerk-complete-pass"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter a strong password"
+                  className="w-full h-10 pl-3 pr-10 rounded-md border border-[#E5E4E0] text-sm focus:outline-none focus:border-[#1B4332]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#63625E] hover:text-[#141413] p-1 cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="w-4 h-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
           )}
           <button
@@ -1069,17 +1083,31 @@ function ClerkAuthForm({ mode, onSwitchMode, onAuthenticated }: ClerkAuthFormPro
             <label htmlFor="clerk-reset-newpass" className="text-xs font-medium text-[#141413]">
               New password
             </label>
-            <input
-              id="clerk-reset-newpass"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="At least 8 characters"
-              className="w-full h-10 px-3 rounded-md border border-[#E5E4E0] text-sm focus:outline-none focus:border-[#1B4332]"
-            />
+            <div className="relative">
+              <input
+                id="clerk-reset-newpass"
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Enter a strong password"
+                className="w-full h-10 pl-3 pr-10 rounded-md border border-[#E5E4E0] text-sm focus:outline-none focus:border-[#1B4332]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#63625E] hover:text-[#141413] p-1 cursor-pointer"
+              >
+                {showPassword ? (
+                  <EyeOff className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Eye className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
           <button
             type="submit"
@@ -1124,7 +1152,7 @@ export function ClerkAuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-[70] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={mode === 'sign-up' ? 'Create KOVA Atelier account' : 'Sign in to KOVA Atelier'}

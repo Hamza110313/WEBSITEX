@@ -1123,13 +1123,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const loadProductReviews = useCallback(async (productId: string) => {
     const revPath = `products/${productId}/reviews`;
     try {
-      const [{ collection, getDocs, query, where }, { getFirestoreLite }] = await Promise.all([
+      const [{ collection, getDocs, limit, query, where }, { getFirestoreLite }] = await Promise.all([
         import('firebase/firestore/lite'),
         import('../firebaseApp'),
       ]);
       const db = await getFirestoreLite();
       const snap = await getDocs(
-        query(collection(db, 'products', productId, 'reviews'), where('rating', '>=', 1))
+        query(
+          collection(db, 'products', productId, 'reviews'),
+          where('rating', '>=', 1),
+          where('rating', '<=', 5),
+          limit(50)
+        )
       );
       if (snap.empty) return;
       const fetched: ProductReview[] = snap.docs.map((docSnap) => {
