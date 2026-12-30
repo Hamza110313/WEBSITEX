@@ -1,0 +1,720 @@
+{
+  "/assets/aistudio/image_2a7e0379.png": {
+    "k": "aistudio__image_2a7e0379",
+    "w": 298,
+    "h": 447,
+    "s": [
+      298
+    ]
+  },
+  "/assets/aistudio/image_2ad85211.png": {
+    "k": "aistudio__image_2ad85211",
+    "w": 333,
+    "h": 440,
+    "s": [
+      333
+    ]
+  },
+  "/assets/aistudio/image_4420ca46.png": {
+    "k": "aistudio__image_4420ca46",
+    "w": 636,
+    "h": 635,
+    "s": [
+      636
+    ]
+  },
+  "/assets/aistudio/image_1b7d2e90.png": {
+    "k": "aistudio__image_1b7d2e90",
+    "w": 1660,
+    "h": 680,
+    "s": [
+      640,
+      1280
+    ]
+  },
+  "/assets/aistudio/image_65571f61.png": {
+    "k": "aistudio__image_65571f61",
+    "w": 382,
+    "h": 509,
+    "s": [
+      382
+    ]
+  },
+  "/assets/aistudio/image_91e1a6ad.png": {
+    "k": "aistudio__image_91e1a6ad",
+    "w": 519,
+    "h": 528,
+    "s": [
+      519
+    ]
+  },
+  "/assets/aistudio/image_d1ddfa75.png": {
+    "k": "aistudio__image_d1ddfa75",
+    "w": 1903,
+    "h": 667,
+    "s": [
+      640,
+      1280
+    ]
+  },
+  "/assets/aistudio/image_f0511e78.png": {
+    "k": "aistudio__image_f0511e78",
+    "w": 1118,
+    "h": 641,
+    "s": [
+      640,
+      800,
+      1118
+    ]
+  },
+  "/src/assets/images/atelier_models_lookbook_banner_1796127987786.jpg": {
+    "k": "img__atelier_models_lookbook_banner_1796127987786",
+    "w": 1376,
+    "h": 768,
+    "s": [
+      640,
+      1280
+    ]
+  },
+  "/src/assets/images/baby_bear_ear_snowsuit_black_1796141034908.jpg": {
+    "k": "img__baby_bear_ear_snowsuit_black_1796141034908",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/baby_blush_snowsuit_1796141034766.jpg": {
+    "k": "img__baby_blush_snowsuit_1796141034766",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/baby_mint_down_romper_1796141036245.jpg": {
+    "k": "img__baby_mint_down_romper_1796141036245",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/beauty_atelier_brushes_1796193552544.jpg": {
+    "k": "img__beauty_atelier_brushes_1796193552544",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/beauty_eyeshadow_palette_1796193551355.jpg": {
+    "k": "img__beauty_eyeshadow_palette_1796193551355",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/beauty_opening_flatlay_1796197474509.jpg": {
+    "k": "img__beauty_opening_flatlay_1796197474509",
+    "w": 1376,
+    "h": 768,
+    "s": [
+      640,
+      1280
+    ]
+  },
+  "/src/assets/images/beauty_satin_blush_1796193552066.jpg": {
+    "k": "img__beauty_satin_blush_1796193552066",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/beauty_silk_foundation_1796193550555.jpg": {
+    "k": "img__beauty_silk_foundation_1796193550555",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/beauty_velvet_lipstick_1796193550574.jpg": {
+    "k": "img__beauty_velvet_lipstick_1796193550574",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/hero_atelier_campaign_1794914189259.jpg": {
+    "k": "img__hero_atelier_campaign_1794914189259",
+    "w": 1376,
+    "h": 768,
+    "s": [
+      640,
+      1280
+    ]
+  },
+  "/src/assets/images/hero_beauty_makeup_atelier_1796193550299.jpg": {
+    "k": "img__hero_beauty_makeup_atelier_1796193550299",
+    "w": 1376,
+    "h": 768,
+    "s": [
+      640,
+      800,
+      960,
+      1280
+    ]
+  },
+  "/src/assets/images/kids_denim_chore_1794914190784.jpg": {
+    "k": "img__kids_denim_chore_1794914190784",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_denim_detail_1794915660107.jpg": {
+    "k": "img__kids_denim_detail_1794915660107",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_fleece_pullover_1794914191438.jpg": {
+    "k": "img__kids_fleece_pullover_1794914191438",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_linen_detail_1794915662071.jpg": {
+    "k": "img__kids_linen_detail_1794915662071",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_linen_set_1794914191128.jpg": {
+    "k": "img__kids_linen_set_1794914191128",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_pullover_detail_1794915660167.jpg": {
+    "k": "img__kids_pullover_detail_1794915660167",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_model_winter_set_1796127987514.jpg": {
+    "k": "img__kids_model_winter_set_1796127987514",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_quilted_vest_1794915114411.jpg": {
+    "k": "img__kids_quilted_vest_1794915114411",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_sneakers_studio_1795341739332.jpg": {
+    "k": "img__kids_sneakers_studio_1795341739332",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kova_atelier_perfume_1794915779875.jpg": {
+    "k": "img__kova_atelier_perfume_1794915779875",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/kids_vest_detail_1794915662014.jpg": {
+    "k": "img__kids_vest_detail_1794915662014",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/leather_minimal_shoes_1795263008302.jpg": {
+    "k": "img__leather_minimal_shoes_1795263008302",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_black_shirt_detail_1795341738530.jpg": {
+    "k": "img__men_black_shirt_detail_1795341738530",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_black_shirt_model_1795341738320.jpg": {
+    "k": "img__men_black_shirt_model_1795341738320",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_black_shirt_studio_1795341738692.jpg": {
+    "k": "img__men_black_shirt_studio_1795341738692",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_cashmere_coat_1794915113473.jpg": {
+    "k": "img__men_cashmere_coat_1794915113473",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_cotton_hoodie_1795263008116.jpg": {
+    "k": "img__men_cotton_hoodie_1795263008116",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_heavy_tee_1794914189727.jpg": {
+    "k": "img__men_heavy_tee_1794914189727",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_hoodie_model_1795341739328.jpg": {
+    "k": "img__men_hoodie_model_1795341739328",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_jacket_detail_1794917038286.jpg": {
+    "k": "img__men_jacket_detail_1794917038286",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_jacket_set_studio_1794998332215.jpg": {
+    "k": "img__men_jacket_set_studio_1794998332215",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_model_sweater_knitwear_1796127985665.jpg": {
+    "k": "img__men_model_sweater_knitwear_1796127985665",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_model_puffer_lookbook_1796127986359.jpg": {
+    "k": "img__men_model_puffer_lookbook_1796127986359",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_suede_jacket_1794917036477.jpg": {
+    "k": "img__men_suede_jacket_1794917036477",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_overcoat_detail_1794915661164.jpg": {
+    "k": "img__men_overcoat_detail_1794915661164",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_winter_long_coat_1796141841658.jpg": {
+    "k": "img__men_winter_long_coat_1796141841658",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_winter_puffer_jacket_1796141840608.jpg": {
+    "k": "img__men_winter_puffer_jacket_1796141840608",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_winter_scarf_beanie_set_1796141841748.jpg": {
+    "k": "img__men_winter_scarf_beanie_set_1796141841748",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_winter_wool_sweater_1796141838617.jpg": {
+    "k": "img__men_winter_wool_sweater_1796141838617",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_winter_wool_trousers_1796141842541.jpg": {
+    "k": "img__men_winter_wool_trousers_1796141842541",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_winter_zip_hoodie_1796141838935.jpg": {
+    "k": "img__men_winter_zip_hoodie_1796141838935",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/men_wool_overshirt_1794914188558.jpg": {
+    "k": "img__men_wool_overshirt_1794914188558",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_kids_denim_1794916346893.jpg": {
+    "k": "img__model_kids_denim_1794916346893",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_kids_linen_1794916348996.jpg": {
+    "k": "img__model_kids_linen_1794916348996",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_kids_pullover_1794916348356.jpg": {
+    "k": "img__model_kids_pullover_1794916348356",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_kids_vest_1794916348048.jpg": {
+    "k": "img__model_kids_vest_1794916348048",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_men_jacket_1794917036254.jpg": {
+    "k": "img__model_men_jacket_1794917036254",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_men_jacket_set_1794998332346.jpg": {
+    "k": "img__model_men_jacket_set_1794998332346",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_men_overcoat_1794916344618.jpg": {
+    "k": "img__model_men_overcoat_1794916344618",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_men_overshirt_1794916343708.jpg": {
+    "k": "img__model_men_overshirt_1794916343708",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_men_trousers_1794916344047.jpg": {
+    "k": "img__model_men_trousers_1794916344047",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_women_blazer_1794916346996.jpg": {
+    "k": "img__model_women_blazer_1794916346996",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_women_knit_1794916346313.jpg": {
+    "k": "img__model_women_knit_1794916346313",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_women_skirt_1794916346916.jpg": {
+    "k": "img__model_women_skirt_1794916346916",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/model_women_trench_1794916345013.jpg": {
+    "k": "img__model_women_trench_1794916345013",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_blazer_detail_1794915661485.jpg": {
+    "k": "img__women_blazer_detail_1794915661485",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_cashmere_knit_1794914189750.jpg": {
+    "k": "img__women_cashmere_knit_1794914189750",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_knit_detail_1794915659319.jpg": {
+    "k": "img__women_knit_detail_1794915659319",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_leather_handbag_1795263008599.jpg": {
+    "k": "img__women_leather_handbag_1795263008599",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_midi_dress_1795263008827.jpg": {
+    "k": "img__women_midi_dress_1795263008827",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_model_editorial_coat_1796127984674.jpg": {
+    "k": "img__women_model_editorial_coat_1796127984674",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_party_dress_model_1795341738532.jpg": {
+    "k": "img__women_party_dress_model_1795341738532",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_party_dress_studio_1795341740015.jpg": {
+    "k": "img__women_party_dress_studio_1795341740015",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_silk_skirt_1794914190168.jpg": {
+    "k": "img__women_silk_skirt_1794914190168",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_skirt_detail_1794915660114.jpg": {
+    "k": "img__women_skirt_detail_1794915660114",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_tailored_blazer_1794915114648.jpg": {
+    "k": "img__women_tailored_blazer_1794915114648",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_trench_coat_1794914188898.jpg": {
+    "k": "img__women_trench_coat_1794914188898",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_trench_detail_1794915659893.jpg": {
+    "k": "img__women_trench_detail_1794915659893",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/src/assets/images/women_winter_blazer_model_1796127986378.jpg": {
+    "k": "img__women_winter_blazer_model_1796127986378",
+    "w": 1200,
+    "h": 896,
+    "s": [
+      640,
+      960
+    ]
+  },
+  "/assets/aistudio/image_7c715dd5.png": {
+    "k": "aistudio__image_7c715dd5",
+    "w": 508,
+    "h": 349,
+    "s": [
+      360,
+      508
+    ]
+  }
+}
